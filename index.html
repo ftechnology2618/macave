@@ -677,7 +677,7 @@
         <textarea class="form-input" id="fieldNote" placeholder="Arômes, bouche, finale…"></textarea>
       </div>
 
-      <button class="btn-primary" onclick="saveWine()">Enregistrer</button>
+      <button class="btn-primary" onclick="saveWine()" style="touch-action:manipulation;">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -1046,9 +1046,14 @@ Si tu ne peux pas déterminer un champ, mets null. Réponds SEULEMENT avec le JS
 }
 
 // ── SAVE WINE ──
+let isSaving = false;
 function saveWine() {
+  if (isSaving) return;
+  isSaving = true;
+  setTimeout(() => isSaving = false, 1500);
+
   const name = document.getElementById('fieldName').value.trim();
-  if (!name) { document.getElementById('fieldName').focus(); return; }
+  if (!name) { document.getElementById('fieldName').focus(); isSaving = false; return; }
 
   const wine = {
     id: editingId || Date.now().toString(),
@@ -1074,6 +1079,7 @@ function saveWine() {
 
   save(); renderAll(); closeModal();
   if (editingId) openDetail(wine.id);
+  isSaving = false;
 }
 </script>
 </body>
